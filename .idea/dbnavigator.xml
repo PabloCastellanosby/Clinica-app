@@ -69,7 +69,7 @@
           <azure-token-tenant-id value="" />
           <azure-token-client-id value="" />
           <azure-token-client-certificate-file value="" />
-          <session-user value="test@201.221.178.92" />
+          <session-user value="test@201.221.178.2" />
         </database>
         <properties>
           <auto-commit value="false" />

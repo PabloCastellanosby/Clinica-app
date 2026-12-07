@@ -41,7 +41,7 @@ public final class PatientRegistry {
         return update(updated);
     }
     public List<Patient> search(String query) {
-        if (query == null || query.isBlank()) return List.of();
+        if (query == null || query.isBlank()) return repository.search("");
         String term = query.trim();
         if (term.length() > 120) throw new IllegalArgumentException("El criterio de búsqueda supera 120 caracteres");
         return repository.search(term);

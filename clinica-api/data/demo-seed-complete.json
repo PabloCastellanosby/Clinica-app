@@ -1,0 +1,42 @@
+{
+  "loadedAt": "2026-12-07",
+  "source": "Datos ficticios insertados mediante la API en MariaDB remota",
+  "counts": {
+    "clinics": 1,
+    "branches": 2,
+    "offices": 6,
+    "openingHoursPerBranch": 6,
+    "holidays": 1,
+    "notices": 1,
+    "specialties": 4,
+    "services": 4,
+    "doctors": 3,
+    "staffAccounts": 5,
+    "syntheticPatientProfiles": 10,
+    "appointments": 10,
+    "completedAppointments": 0,
+    "confirmedAppointments": 3,
+    "requestedAppointments": 6,
+    "inConsultationAppointments": 1,
+    "encounters": 1,
+    "vitalSigns": 1,
+    "allergies": 1,
+    "medicalHistoryEntries": 1,
+    "examOrders": 1,
+    "prescriptions": 1,
+    "medicines": 4,
+    "stockLots": 4,
+    "stockMovements": 1,
+    "invoices": 1,
+    "waitlistEntries": 1
+  },
+  "expectedDashboard": {
+    "scheduled": 10,
+    "completed": 0,
+    "inConsultation": 1,
+    "activeDoctors": 3
+  },
+  "preexistingAdministratorPreserved": true,
+  "realEmailsSent": false,
+  "mailerMockEnabledDuringSeed": true
+}
