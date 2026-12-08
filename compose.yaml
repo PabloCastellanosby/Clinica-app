@@ -1,0 +1,45 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      CLINICA_DB_KIND: mariadb
+      CLINICA_DB_URL: ${CLINICA_DB_URL:?Define CLINICA_DB_URL en .env}
+      CLINICA_DB_USERNAME: ${CLINICA_DB_USERNAME:?Define CLINICA_DB_USERNAME en .env}
+      CLINICA_DB_PASSWORD: ${CLINICA_DB_PASSWORD:?Define CLINICA_DB_PASSWORD en .env}
+      CLINICA_CORS_ORIGINS: http://localhost:3000
+      CLINICA_PASSWORD_RESET_URL: http://localhost:3000/reset-password
+      QUARKUS_FLYWAY_MIGRATE_AT_START: "false"
+      QUARKUS_HIBERNATE_ORM_DATABASE_GENERATION: validate
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      SMTP_SSL: "false"
+      CLINICA_MAIL_FROM: noreply@clinica.local
+    depends_on:
+      mailpit:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    volumes:
+      - clinica-files:/work/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "8025:8025"
+    restart: unless-stopped
+
+volumes:
+  clinica-files:

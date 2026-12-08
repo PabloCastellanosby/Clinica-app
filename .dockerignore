@@ -1,0 +1,12 @@
+.git
+.idea
+.maven-temp-repository
+.maven-temp-settings.xml
+**/target
+frontend/node_modules
+frontend/.pnpm-store
+frontend/dist
+frontend/.env.local
+frontend/*.tsbuildinfo
+clinica-api/data
+.env

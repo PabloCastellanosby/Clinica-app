@@ -1,6 +1,7 @@
 target/
 .maven-temp-repository/
 .maven-temp-settings.xml
+.env
 frontend/node_modules/
 frontend/.pnpm-store/
 frontend/dist/

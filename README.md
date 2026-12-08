@@ -22,6 +22,21 @@ mvn -pl clinica-api -am quarkus:dev
 
 `clinica-api` inicia en el puerto 8080. El endpoint público de salud es `GET /api/health`. El resto de rutas requiere sesión Bearer salvo las marcadas expresamente como públicas (registro/login y recuperación).
 
+## Entorno local con Docker Desktop
+
+Con Docker Desktop abierto y el motor en ejecución, configura la conexión remota y arranca el stack:
+
+```powershell
+Copy-Item .env.docker.example .env
+notepad .env
+# Sustituye CLINICA_DB_PASSWORD por la contraseña de MariaDB remota.
+docker compose up --build
+```
+
+El portal queda en `http://localhost:3000`, la API en `http://localhost:8080` y la bandeja local de correo de pruebas en `http://localhost:8025`. En este modo, la API del contenedor se conecta directamente a la MariaDB remota configurada en `.env`; las operaciones realizadas desde la aplicación se reflejan en esa base. El esquema debe estar migrado previamente: Compose desactiva las migraciones automáticas y Hibernate valida las tablas al arrancar. La contraseña remota se guarda solo en `.env`, que no se versiona.
+
+Para detener los servicios usa `docker compose down`. Esto no elimina ni modifica los datos de la base remota; conserva el volumen local de archivos de la clínica. No se configura una cuenta administradora nueva: usa las cuentas que ya existen en la MariaDB remota.
+
 Configura el primer administrador antes de iniciar el servicio:
 
 ```text
